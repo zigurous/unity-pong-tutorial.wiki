@@ -3,6 +3,7 @@
 - [The ball keeps slowing down](#the-ball-keeps-slowing-down)
 - [The AI keeps missing the ball](#the-ai-keeps-missing-the-ball)
 - [There are no functions available to select for the score trigger](#there-are-no-functions-available-to-select-for-the-score-trigger)
+- [Script variables are not showing up in the editor](#script-variables-are-not-showing-up-in-the-editor)
 
 ---
 
@@ -31,3 +32,21 @@ public void PlayerScores()
     //...
 }
 ```
+
+---
+
+### Script variables are not showing up in the editor
+
+There are two ways for a field to show up in the editor. It can be marked public:
+
+```csharp
+public float speed;
+```
+
+Or you can use a special attribute:
+
+```csharp
+[SerializeField] private float speed;
+```
+
+If the variable still does not show up, this might be an indication that you have a compiler error. Your code must successfully compile before any new fields will display in the editor. Check your console for any potential errors.
