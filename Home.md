@@ -15,7 +15,7 @@ If the ball slows down when hitting a wall, it is because of the friction betwee
 
 ---
 
-### The AI keeps missing the ball. How can I adjust this?
+### The AI keeps missing the ball
 
 Try changing the `Mass` and `Linear Drag` on the `Rigidbody` component of your AI paddle. Reducing these values allow the paddle to more easily switch directions, which will help it to be in the right place at the right time to hit the ball. Be careful though, because you can create the opposite problem where the paddle never misses. Adjust the numbers to your preference. You can also change the `speed` property that we added to the paddle script to make it faster or slower overall.
 
