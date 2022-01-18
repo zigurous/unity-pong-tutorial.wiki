@@ -4,6 +4,7 @@
 - [The AI keeps missing the ball](#the-ai-keeps-missing-the-ball)
 - [There are no functions available to select for the score trigger](#there-are-no-functions-available-to-select-for-the-score-trigger)
 - [Script variables are not showing up in the editor](#script-variables-are-not-showing-up-in-the-editor)
+- [Error: Can't add script component because the script class cannot be found](#)
 
 ---
 
@@ -50,3 +51,13 @@ Or you can use a special attribute:
 ```
 
 If the variable still does not show up, this might be an indication that you have a compiler error. Your code must successfully compile before any new fields will display in the editor. Check your console for any potential errors.
+
+---
+
+### Error: Can't add script component because the script class cannot be found
+
+This is a common error that occurs if the name of the script does not match exactly the name of the class in the script. If your script is called `MyClass`, then the class name must be `MyClass`. This is also case-sensitive. Double check to make sure that this is not the issue.
+
+If you are still running into the problem, it might help to recreate the script file again. When you create the script in the Unity editor, Unity automatically generates a class with the exact same name.
+
+Be careful when copying other people's code into your files because it's possible the name of the class in the code might not match the name of your script. You may need to change the class name in these cases.
