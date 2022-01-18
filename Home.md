@@ -4,7 +4,7 @@
 - [The AI keeps missing the ball](#the-ai-keeps-missing-the-ball)
 - [There are no functions available to select for the score trigger](#there-are-no-functions-available-to-select-for-the-score-trigger)
 - [Script variables are not showing up in the editor](#script-variables-are-not-showing-up-in-the-editor)
-- [Error: Can't add script component because the script class cannot be found](#)
+- [Error: Can't add script component because the script class cannot be found](#error-cant-add-script-component-because-the-script-class-cannot-be-found)
 
 ---
 
