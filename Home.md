@@ -82,4 +82,4 @@ Be careful when copying other people's code into your files because it's possibl
 
 ### How do I write the "≠" symbol in the code?
 
-In the video I had font ligatures turned on in my editor which displays certain character combinations differently. This is something I've turned off for future videos to prevent confusion for those who aren't familiar with it. The "cross equals" symbol is simply written as `!=`, which means "not equal".
+In the video I had font ligatures turned on in my editor which displays certain character combinations differently. This is something I've turned off for future videos to prevent confusion for those who aren't familiar with it. The "≠" symbol is actually written as `!=`, which means "not equal".
