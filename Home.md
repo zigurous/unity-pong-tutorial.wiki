@@ -2,6 +2,7 @@
 
 - [The ball keeps slowing down](#the-ball-keeps-slowing-down)
 - [The AI keeps missing the ball](#the-ai-keeps-missing-the-ball)
+- [How do I set a maximum speed for the ball?](#how-do-i-set-a-maximum-speed-for-the-ball)
 - [There are no functions available to select for the score trigger](#there-are-no-functions-available-to-select-for-the-score-trigger)
 - [Script variables are not showing up in the editor](#script-variables-are-not-showing-up-in-the-editor)
 - [Error: Can't add script component because the script class cannot be found](#error-cant-add-script-component-because-the-script-class-cannot-be-found)
@@ -20,6 +21,20 @@ If the ball slows down when hitting a wall, it is because of the friction betwee
 ### The AI keeps missing the ball
 
 Try changing the `Mass` and `Linear Drag` on the `Rigidbody` component of your AI paddle. Reducing these values allow the paddle to more easily switch directions, which will help it to be in the right place at the right time to hit the ball. Be careful though, because you can create the opposite problem where the paddle never misses. Adjust the numbers to your preference. You can also change the `speed` property that we added to the paddle script to make it faster or slower overall.
+
+---
+
+### How do I set a maximum speed for the ball?
+
+Before adding any additional forces to the ball, you can check what the current speed of it is and only apply the force if the speed is less than the maximum.
+
+```csharp
+float speed = rigidbody.velocity.magnitude;
+
+if (speed < maximumSpeed) {
+    // apply force...
+}
+```
 
 ---
 
