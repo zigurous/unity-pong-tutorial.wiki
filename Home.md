@@ -5,6 +5,7 @@
 - [There are no functions available to select for the score trigger](#there-are-no-functions-available-to-select-for-the-score-trigger)
 - [Script variables are not showing up in the editor](#script-variables-are-not-showing-up-in-the-editor)
 - [Error: Can't add script component because the script class cannot be found](#error-cant-add-script-component-because-the-script-class-cannot-be-found)
+- [How do I write the "cross equals" symbol in the code?](#how-do-i-write-the-cross-equals-symbol-in-the-code)
 
 ---
 
@@ -61,3 +62,9 @@ This is a common error that occurs if the name of the script does not match exac
 If you are still running into the problem, it might help to recreate the script file again. When you create the script in the Unity editor, Unity automatically generates a class with the exact same name.
 
 Be careful when copying other people's code into your files because it's possible the name of the class in the code might not match the name of your script. You may need to change the class name in these cases.
+
+---
+
+### How do I write the "cross equals" symbol in the code?
+
+In the video I had font ligatures turned on in my editor which displays certain character combinations differently. This is something I've turned off for future videos to prevent confusion for those who aren't familiar with it. The "cross equals" symbol is simply written as `!=`, which means "not equal".
