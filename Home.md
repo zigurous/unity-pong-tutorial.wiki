@@ -24,7 +24,7 @@ Try changing the `Mass` and `Linear Drag` on the `Rigidbody` component of your A
 
 A common mistake here is dragging the `GameManager.cs` file into the field rather than the "Game Manager" object in your scene. After dragging in the scene object, you should see the functions available on each component attached to that object, including the functions made available in our script.
 
-The other common mistake is not marking your functions as `public` in your code. Only public functions are available in the menu.
+The other common mistake is not marking your functions as `public` in your code. Only public functions are available in the menu. If you don't explicitly set them to be public, then they will default to private.
 ```csharp
 public void PlayerScores()
 {
