@@ -54,7 +54,7 @@ public void PlayerScores()
 
 ### Script variables are not showing up in the editor
 
-There are two ways for a field to show up in the editor. It can be marked public:
+There are two ways for a field to show up in the editor. It can be marked `public`:
 
 ```csharp
 public float speed;
