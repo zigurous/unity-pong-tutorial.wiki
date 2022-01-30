@@ -1,3 +1,9 @@
+## Links
+
+- [YouTube Video](https://youtu.be/AcpaYq0ihaM)
+- [Source Code](https://github.com/zigurous/unity-pong-tutorial)
+- [Discord](https://discord.gg/DdYyWVb)
+
 ## FAQs
 
 - [The ball keeps slowing down](#the-ball-keeps-slowing-down)
