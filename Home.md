@@ -1,6 +1,6 @@
 ## Links
 
-- [YouTube Video](https://youtu.be/AcpaYq0ihaM)
+- [Tutorial Video](https://youtu.be/AcpaYq0ihaM)
 - [Source Code](https://github.com/zigurous/unity-pong-tutorial)
 - [Discord](https://discord.gg/DdYyWVb)
 
