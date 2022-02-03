@@ -20,7 +20,7 @@
 
 This usually is an indication that the ball has drag which causes it to slow down over time. If you want your ball to maintain the same velocity and not slow down, set the `Linear Drag` property on the `Rigidbody` component to zero.
 
-If the ball slows down when hitting a wall, it is because of the friction between the two objects colliding. To prevent this friction, add a `Physics Material` to your ball's collider component with the `Friction` value set to zero.
+If the ball slows down when hitting a wall, it is because of the friction between the two objects colliding. To prevent this friction, add a `Physics Material` to your ball's collider component with the `Friction` value set to 0 and the `Bounciness` set to 1.
 
 ---
 
