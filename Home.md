@@ -20,7 +20,18 @@
 
 This usually is an indication that the ball has drag which causes it to slow down over time. If you want your ball to maintain the same velocity and not slow down, set the `Linear Drag` property on the `Rigidbody` component to zero.
 
-If the ball slows down when hitting a wall, it is because of the friction between the two objects colliding. To prevent this friction, add a `Physics Material` to your ball's collider component with the `Friction` value set to 0 and the `Bounciness` set to 1.
+If the ball slows down when hitting a wall, it is because of the friction between the two objects colliding. To prevent this friction, add a `Physics Material` to your ball's collider component with the `Friction` value set to 0 and the `Bounciness` set to 1. However, the physics interactions can be weird sometimes, so it doesn't always work.
+
+If you still have problems with the ball slowing down, try adding the following function to your `Ball.cs` script.
+
+```csharp
+private void FixedUpdate()
+{
+    rigidbody.velocity = rigidbody.velocity.normalized * speed;
+}
+```
+
+This code will ensure the ball's velocity remains constant the entire time. You will probably need to decrease the value of the `speed` property, though. In the video, we used a value of 200, but with this new code a value of around 5 works pretty well. Feel free to adjust it to your preference.
 
 ---
 
