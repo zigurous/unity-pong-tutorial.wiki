@@ -11,6 +11,7 @@
 - [How do I set a maximum speed for the ball?](#how-do-i-set-a-maximum-speed-for-the-ball)
 - [There are no functions available to select for the score trigger](#there-are-no-functions-available-to-select-for-the-score-trigger)
 - [Script variables are not showing up in the editor](#script-variables-are-not-showing-up-in-the-editor)
+- [Error: The namespace EventSystems does not exist](#the-namespace-eventsystems-does-not-exist)
 - [Error: Can't add script component because the script class cannot be found](#error-cant-add-script-component-because-the-script-class-cannot-be-found)
 - [How do I write the "≠" symbol in the code?](#how-do-i-write-the--symbol-in-the-code)
 
@@ -84,6 +85,34 @@ Or you can use a special attribute:
 ```
 
 If the variable still does not show up, this might be an indication that you have a compiler error. Your code must successfully compile before any new fields will display in the editor. Check your console for any potential errors.
+
+---
+
+### Error: The namespace EventSystems does not exist
+
+The `EventSystems` namespace is available in the [Unity UI](https://docs.unity3d.com/Packages/com.unity.ugui@1.0/manual/index.html) package, so if this error is occurring it implies that package is not installed in your project. Usually this package is installed by default, but you can manually install it from Unity's package manager, `Window > Package Manager`.
+
+Alternatively, there's an even easier solution to the `ScoringZone.cs` script compared to the original video tutorial that does not rely on Unity's event systems. I would actually recommend using this code instead:
+
+```csharp
+using UnityEngine;
+using UnityEngine.Events;
+
+public class ScoringZone : MonoBehaviour
+{
+    public UnityEvent scoreTrigger;
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        Ball ball = collision.gameObject.GetComponent<Ball>();
+
+        if (ball != null) {
+            scoreTrigger.Invoke();
+        }
+    }
+
+}
+```
 
 ---
 
