@@ -11,7 +11,7 @@
 - [How do I set a maximum speed for the ball?](#how-do-i-set-a-maximum-speed-for-the-ball)
 - [There are no functions available to select for the score trigger](#there-are-no-functions-available-to-select-for-the-score-trigger)
 - [Script variables are not showing up in the editor](#script-variables-are-not-showing-up-in-the-editor)
-- [Error: The namespace EventSystems does not exist](#the-namespace-eventsystems-does-not-exist)
+- [Error: The namespace EventSystems does not exist](#error-the-namespace-eventsystems-does-not-exist)
 - [Error: Can't add script component because the script class cannot be found](#error-cant-add-script-component-because-the-script-class-cannot-be-found)
 - [How do I write the "≠" symbol in the code?](#how-do-i-write-the--symbol-in-the-code)
 
