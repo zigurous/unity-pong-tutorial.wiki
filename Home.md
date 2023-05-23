@@ -6,6 +6,7 @@
 
 ## FAQs
 
+- [Is the source project free to use anywhere?](#is-the-source-project-free-to-use-anywhere)
 - [The ball keeps slowing down](#the-ball-keeps-slowing-down)
 - [The AI keeps missing the ball](#the-ai-keeps-missing-the-ball)
 - [How do I set a maximum speed for the ball?](#how-do-i-set-a-maximum-speed-for-the-ball)
@@ -14,6 +15,12 @@
 - [Error: The namespace EventSystems does not exist](#error-the-namespace-eventsystems-does-not-exist)
 - [Error: Can't add script component because the script class cannot be found](#error-cant-add-script-component-because-the-script-class-cannot-be-found)
 - [How do I write the "≠" symbol in the code?](#how-do-i-write-the--symbol-in-the-code)
+
+---
+
+### Is the source project free to use anywhere?
+
+Yes, you are free to use the source project of any of my tutorials for any purpose. However, keep in mind there still may be copyright and/or trademark laws that apply to the original material since most of the games I create for my tutorials are not original works by me. I make my tutorials for educational purposes only, but you are responsible for how you use the materials.
 
 ---
 
