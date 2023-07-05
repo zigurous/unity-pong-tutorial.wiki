@@ -51,13 +51,14 @@ Try changing the `Mass` and `Linear Drag` on the `Rigidbody` component of your A
 
 ### How do I set a maximum speed for the ball?
 
-Before adding any additional forces to the ball, you can check what the current speed of it is and only apply the force if the speed is less than the maximum.
+To ensure the speed of the ball doesn't exceed some maximum value, we can clamp the magnitude (speed) and then re-apply it back. This would be done inside the `FixedUpdate` function of the `Ball` script.
 
 ```csharp
-float speed = rigidbody.velocity.magnitude;
-
-if (speed < maximumSpeed) {
-    // apply force...
+private void FixedUpdate()
+{
+    float speed = rigidbody.velocity.magnitude;
+    speed = Mathf.Min(speed, maxSpeed);
+    rigidbody.velocity = rigidbody.velocity.normalized * speed;
 }
 ```
 
