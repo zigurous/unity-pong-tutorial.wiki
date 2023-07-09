@@ -10,6 +10,7 @@
 - [The ball keeps slowing down](#the-ball-keeps-slowing-down)
 - [The AI keeps missing the ball](#the-ai-keeps-missing-the-ball)
 - [How do I set a maximum speed for the ball?](#how-do-i-set-a-maximum-speed-for-the-ball)
+- [How can I change the bounce direction depending on where the ball hits the paddle?](#how-can-i-change-the-bounce-direction-depending-on-where-the-ball-hits-the-paddle)
 - [There are no functions available to select for the score trigger](#there-are-no-functions-available-to-select-for-the-score-trigger)
 - [Script variables are not showing up in the editor](#script-variables-are-not-showing-up-in-the-editor)
 - [Error: The namespace EventSystems does not exist](#error-the-namespace-eventsystems-does-not-exist)
@@ -59,6 +60,54 @@ private void FixedUpdate()
     float speed = rigidbody.velocity.magnitude;
     speed = Mathf.Min(speed, maxSpeed);
     rigidbody.velocity = rigidbody.velocity.normalized * speed;
+}
+```
+
+---
+
+### How can I change the bounce direction depending on where the ball hits the paddle?
+
+Many implementations of Pong make the gameplay more dynamic and interesting by changing the bounce direction depending on where the ball hits the paddle. It will bounce like normal if it hits the center, but it will bounce at an even steeper angle the further from the center it hits.
+
+First, let's add the tag "Ball" to our ball game object in the Unity editor. This will make it easy to determine which object we are colliding with. In the `Paddle.cs` script, let's add the `OnCollisionEnter2D` function and only proceed if colliding with the ball.
+
+```csharp
+private void OnCollisionEnter2D(Collision2D collision)
+{
+    // Exit early if we collided with something other than the ball
+    if (!collision.gameObject.CompareTag("Ball")) {
+        return;
+    }
+}
+```
+
+The physics engine will handle bouncing the ball off the paddle like normal; we just need to rotate the direction vector even more depending on where the ball hit the paddle. The full logic would look like this:
+
+```csharp
+private void OnCollisionEnter2D(Collision2D collision)
+{
+    // Exit early if we collided with something other than the ball
+    if (!collision.gameObject.CompareTag("Ball")) {
+        return;
+    }
+
+    Rigidbody2D ball = collision.rigidbody;
+    Collider2D paddle = collision.otherCollider;
+
+    // Gather information about the collision
+    Vector2 ballDirection = ball.velocity.normalized;
+    Vector2 contactDistance = ball.transform.position - paddle.bounds.center;
+    Vector2 surfaceNormal = collision.GetContact(0).normal;
+    Vector3 rotationAxis = Vector3.Cross(Vector3.up, surfaceNormal);
+
+    // Rotate the direction of the ball based on the contact distance
+    // to make the gameplay more dynamic and interesting
+    float maxBounceAngle = 75f;
+    float bounceAngle = (contactDistance.y / paddle.bounds.size.y) * maxBounceAngle;
+    ballDirection = Quaternion.AngleAxis(bounceAngle, rotationAxis) * ballDirection;
+
+    // Re-apply the new direction to the ball
+    ball.velocity = ballDirection * ball.velocity.magnitude;
 }
 ```
 
